@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aturan di Rumah - Pendidikan Pancasila Kelas 1 | SD Muhammadiyah Suronatan</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js untuk efek suara interaktif ramah anak -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Google Fonts: Fredoka (judul ramah anak) & Nunito (teks mudah dibaca kelas 1) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tema Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        muhGreen: '#047857',
+                        muhLight: '#10b981',
+                        sunYellow: '#f59e0b',
+                        softCream: '#fffbeb',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           GAYA KUSTOM & ANIMASI RAMAH ANAK KELAS 1 SD
+           ========================================================= */
+        body {
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 50%, #fefce8 100%);
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Efek tombol 3D ceria seperti game edukasi */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        /* Animasi melayang lembut untuk maskot */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        /* Animasi goyang jika jawaban belum tepat */
+        @keyframes wiggle {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-wiggle {
+            animation: wiggle 0.45s ease-in-out;
+        }
+
+        /* Animasi pop masuk untuk kartu & feedback */
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Animasi konfeti sederhana */
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -15px;
+            z-index: 60;
+            pointer-events: none;
+            animation: confettiFall 2.6s linear forwards;
+        }
+
+        /* Sembunyikan scrollbar di bar navigasi mobile tapi tetap bisa digeser */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Gaya cetak khusus sertifikat */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-card, #certificate-card * {
+                visibility: visible;
+            }
+            #certificate-card {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- =========================================================
+         HEADER & IDENTITAS SEKOLAH (SD MUHAMMADIYAH SURONATAN)
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-emerald-500 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <!-- Logo & Nama Sekolah -->
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="Kembali ke Beranda">
+                <!-- Ikon Matahari & Buku (Nuansa Muhammadiyah) -->
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shrink-0 border-2 border-amber-300">
+                    <svg class="w-8 h-8 text-amber-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Sinar Matahari -->
+                        <circle cx="32" cy="30" r="11" fill="currentColor"/>
+                        <path d="M32 8V14M32 46V52M10 30H16M48 30H54M16.5 14.5L20.8 18.8M43.2 41.2L47.5 45.5M47.5 14.5L43.2 18.8M20.8 41.2L16.5 45.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Buku terbuka di bawah -->
+                        <path d="M18 48C23 45 28 45 32 48C36 45 41 45 46 48V55C41 52 36 52 32 55C28 52 23 52 18 55V48Z" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-700 leading-tight">
+                        SD Muhammadiyah Suronatan
+                    </p>
+                    <h1 class="text-base sm:text-xl font-display font-bold text-slate-800 leading-tight">
+                        Aturan di Rumah <span class="hidden sm:inline text-amber-500">• Kelas 1</span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Kontrol Bintang & Suara -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Penghitung Bintang -->
+                <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-full shadow-inner" title="Total Bintang yang Kamu Kumpulkan">
+                    <span class="text-lg sm:text-xl leading-none">⭐</span>
+                    <span id="star-counter" class="font-display font-bold text-amber-800 text-base sm:text-lg">0</span>
+                </div>
+
+                <!-- Tombol Toggle Suara -->
+                <button id="btn-sound" onclick="toggleSound()" class="btn-3d flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold" aria-label="Aktifkan atau matikan suara">
+                    <span id="sound-icon" class="text-base">🔊</span>
+                    <span class="hidden sm:inline" id="sound-label">Suara Aktif</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar Navigasi Petualangan Belajar -->
+        <nav class="max-w-5xl mx-auto px-3 sm:px-6 pb-2.5 pt-1">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="nav-tabs">
+                <button onclick="navigateTo('home')" data-tab="home" class="nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow">
+                    <span>🏠</span> Beranda
+                </button>
+                <button onclick="navigateTo('materi')" data-tab="materi" class="nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-emerald-100">
+                    <span>📖</span> 1. Belajar
+                </button>
+                <button onclick="navigateTo('pilah')" data-tab="pilah" class="nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-emerald-100">
+                    <span>👍</span> 2. Pilah Sikap
+                </button>
+                <button onclick="navigateTo('beres')" data-tab="beres" class="nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-emerald-100">
+                    <span>🧹</span> 3. Bereskan Rumah
+                </button>
+                <button onclick="navigateTo('kuis')" data-tab="kuis" class="nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-emerald-100">
+                    <span>🏆</span> 4. Kuis
+                </button>
+                <button onclick="navigateTo('sertifikat')" data-tab="sertifikat" class="nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-emerald-100">
+                    <span>🎖️</span> Sertifikat
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         AREA NOTIFIKASI / PESAN RAMAH (PENGGANTI ALERT)
+         ========================================================= -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%]">
+        <div id="toast-inner" class="bg-emerald-700 text-white px-5 py-3.5 rounded-3xl shadow-2xl border-2 border-white flex items-center gap-3 animate-pop">
+            <span id="toast-emoji" class="text-2xl">✨</span>
+            <p id="toast-text" class="font-bold text-sm sm:text-base leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         KONTEN UTAMA APLIKASI
+         ========================================================= -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+        <!-- =====================================================
+             HALAMAN 0: BERANDA (SAMBUTAN & INPUT NAMA)
+             ===================================================== -->
+        <section id="sec-home" class="page-section animate-pop">
+            <div class="bg-white rounded-[2rem] border-4 border-emerald-200 shadow-xl p-5 sm:p-8 relative overflow-hidden">
+                <!-- Dekorasi Latar Belakang -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-100 rounded-full opacity-70 pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-44 h-44 bg-emerald-100 rounded-full opacity-70 pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- Maskot Surya (Matahari Ceria) -->
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="animate-float w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center">
+                            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sinar matahari -->
+                                <g stroke="#F59E0B" stroke-width="10" stroke-linecap="round">
+                                    <line x1="110" y1="12" x2="110" y2="32"/>
+                                    <line x1="110" y1="188" x2="110" y2="208"/>
+                                    <line x1="12" y1="110" x2="32" y2="110"/>
+                                    <line x1="188" y1="110" x2="208" y2="110"/>
+                                    <line x1="40" y1="40" x2="55" y2="55"/>
+                                    <line x1="165" y1="165" x2="180" y2="180"/>
+                                    <line x1="180" y1="40" x2="165" y2="55"/>
+                                    <line x1="55" y1="165" x2="40" y2="180"/>
+                                </g>
+                                <!-- Badan Matahari -->
+                                <circle cx="110" cy="110" r="64" fill="#FCD34D" stroke="#F59E0B" stroke-width="6"/>
+                                <!-- Peci / Topi Sekolah SD Muhammadiyah -->
+                                <path d="M72 64 C85 48, 135 48, 148 64 L152 76 C135 68, 85 68, 68 76 Z" fill="#047857"/>
+                                <circle cx="110" cy="60" r="6" fill="#FDE68A"/>
+                                <!-- Mata -->
+                                <circle cx="88" cy="106" r="7" fill="#1E293B"/>
+                                <circle cx="132" cy="106" r="7" fill="#1E293B"/>
+                                <circle cx="86" cy="104" r="2.5" fill="#FFFFFF"/>
+                                <circle cx="130" cy="104" r="2.5" fill="#FFFFFF"/>
+                                <!-- Pipi Merona -->
+                                <ellipse cx="74" cy="120" rx="9" ry="5" fill="#FB7185" opacity="0.6"/>
+                                <ellipse cx="146" cy="120" rx="9" ry="5" fill="#FB7185" opacity="0.6"/>
+                                <!-- Senyum Lebar -->
+                                <path d="M90 124 Q110 144 130 124" stroke="#1E293B" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                        <button onclick="speakText('Assalamualaikum warahmatullahi wabarakatuh! Halo anak hebat kelas 1 SD Muhammadiyah Suronatan! Ayo kita belajar tentang aturan di rumah bersama-sama!')" class="mt-1 inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm px-4 py-2 rounded-full border-2 border-amber-300 transition">
+                            <span>🗣️</span> Dengarkan Sambutan
+                        </button>
+                    </div>
+
+                    <!-- Teks Sambutan & Form Nama -->
+                    <div class="md:col-span-7 text-center md:text-left">
+                        <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3 border border-emerald-300">
+                            Pendidikan Pancasila • Kelas 1 SD
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-display font-bold text-slate-800 leading-tight mb-2">
+                            Assalamu'alaikum, <span class="text-emerald-600">Anak Hebat!</span>
+                        </h2>
+                        <p class="text-slate-600 text-base sm:text-lg mb-5 leading-relaxed">
+                            Selamat datang di kelas interaktif <strong>SD Muhammadiyah Suronatan</strong>. Hari ini kita akan belajar mengenal dan mematuhi <strong>Aturan di Rumah</strong> sambil bermain!
+                        </p>
+
+                        <!-- Input Nama Siswa -->
+                        <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-3xl p-4 mb-5">
+                            <label for="input-student-name" class="block text-sm font-extrabold text-emerald-900 mb-2">
+                                ✏️ Siapa namamu? (Tulis untuk sertifikat bintangmu nanti!)
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input id="input-student-name" type="text" maxlength="32" placeholder="Contoh: Aisyah / Ahmad"
+                                    class="flex-1 px-4 py-3 rounded-2xl border-2 border-emerald-300 focus:border-emerald-500 focus:outline-none text-base font-bold text-slate-800 bg-white">
+                                <button onclick="saveStudentName()" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-base shrink-0">
+                                    Simpan Nama ✅
+                                </button>
+                            </div>
+                            <p id="greeting-saved" class="text-xs sm:text-sm font-bold text-emerald-700 mt-2 hidden"></p>
+                        </div>
+
+                        <!-- Tombol Mulai Petualangan -->
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                            <button onclick="startLearning()" class="btn-3d bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-3xl flex items-center gap-2.5">
+                                <span>🚀</span> Mulai Belajar Sekarang!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tujuan Pembelajaran Sederhana untuk Siswa & Orang Tua/Guru -->
+                <div class="relative z-10 mt-8 pt-6 border-t-2 border-dashed border-emerald-200">
+                    <h3 class="font-display font-bold text-lg text-emerald-800 mb-3 text-center md:text-left">
+                        🎯 Apa yang akan kita pelajari hari ini?
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 flex items-start gap-3">
+                            <span class="text-2xl">🏡</span>
+                            <p class="text-sm font-bold text-slate-700">Mengenal contoh aturan di rumah dari pagi sampai malam.</p>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 flex items-start gap-3">
+                            <span class="text-2xl">🌟</span>
+                            <p class="text-sm font-bold text-slate-700">Membedakan sikap patuh aturan dan tidak patuh aturan.</p>
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 flex items-start gap-3">
+                            <span class="text-2xl">💖</span>
+                            <p class="text-sm font-bold text-slate-700">Membiasakan hidup tertib, rapi, dan menyayangi keluarga.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             HALAMAN 1: BELAJAR MATERI ATURAN DI RUMAH
+             ===================================================== -->
+        <section id="sec-materi" class="page-section hidden animate-pop">
+            <div class="bg-white rounded-[2rem] border-4 border-sky-200 shadow-xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="inline-block bg-sky-100 text-sky-800 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1">Langkah 1 • Mengenal Materi</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800">Apa Itu Aturan di Rumah?</h2>
+                    </div>
+                    <button onclick="speakText('Aturan di rumah adalah tata tertib yang harus kita patuhi di rumah. Jika kita patuh aturan, rumah menjadi rapi, nyaman, dan semua anggota keluarga senang!')" class="btn-3d self-start sm:self-auto bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm px-4 py-2.5 rounded-2xl flex items-center gap-2">
+                        <span>🔊</span> Bacakan Penjelasan
+                    </button>
+                </div>
+
+                <!-- Kotak Pengertian Utama -->
+                <div class="bg-gradient-to-r from-emerald-50 to-sky-50 border-2 border-emerald-200 rounded-3xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="text-5xl sm:text-6xl shrink-0">🏠</div>
+                    <p class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed text-center sm:text-left">
+                        <span class="text-emerald-700">Aturan di rumah</span> adalah kebiasaan baik dan tata tertib yang dibuat agar hidup di rumah menjadi <span class="text-amber-600">rapi, aman, rukun,</span> dan <span class="text-sky-600">disayang Allah SWT</span> serta orang tua.
+                    </p>
+                </div>
+
+                <!-- Filter Waktu: Pagi, Siang/Sore, Malam -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+                    <button onclick="setMateriTab('pagi')" id="tab-pagi" class="materi-tab btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-amber-400 text-amber-950 flex items-center gap-2">
+                        <span>🌅</span> Pagi Hari
+                    </button>
+                    <button onclick="setMateriTab('siang')" id="tab-siang" class="materi-tab btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-sky-100 flex items-center gap-2">
+                        <span>☀️</span> Siang & Sore
+                    </button>
+                    <button onclick="setMateriTab('malam')" id="tab-malam" class="materi-tab btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-indigo-100 flex items-center gap-2">
+                        <span>🌙</span> Malam Hari
+                    </button>
+                </div>
+
+                <!-- Petunjuk Interaktif -->
+                <p class="text-center text-sm font-bold text-slate-500 mb-4">
+                    👇 Klik setiap kartu untuk mendengarkan penjelasannya dan mendapatkan ⭐!
+                </p>
+
+                <!-- Grid Kartu Materi (Diisi oleh JS) -->
+                <div id="materi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"></div>
+
+                <!-- Info Manfaat Mematuhi Aturan -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 sm:p-5 mb-6">
+                    <h3 class="font-display font-bold text-lg text-amber-900 mb-2 flex items-center gap-2">
+                        <span>💡</span> Manfaat Mematuhi Aturan di Rumah:
+                    </h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base font-bold text-amber-950">
+                        <li class="flex items-center gap-2"><span>✅</span> Rumah menjadi bersih dan rapi</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Hati tenang dan hidup jadi disiplin</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Keluarga rukun dan saling menyayangi</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Disayang Ayah, Ibu, dan Allah SWT</li>
+                    </ul>
+                </div>
+
+                <!-- Tombol Lanjut -->
+                <div class="flex justify-between items-center pt-2">
+                    <span id="materi-progress-text" class="text-sm font-extrabold text-emerald-700 bg-emerald-100 px-4 py-2 rounded-full">
+                        Kartu dibuka: 0 / 9
+                    </span>
+                    <button onclick="navigateTo('pilah')" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-base flex items-center gap-2">
+                        Lanjut Main Pilah Sikap <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             HALAMAN 2: PERMAINAN 1 - PILAH SIKAP (PATUH / TIDAK)
+             ===================================================== -->
+        <section id="sec-pilah" class="page-section hidden animate-pop">
+            <div class="bg-white rounded-[2rem] border-4 border-amber-300 shadow-xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1">Langkah 2 • Permainan Pilah Sikap</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800">Patuh Aturan atau Tidak?</h2>
+                    </div>
+                    <div class="bg-slate-100 px-4 py-2 rounded-2xl font-display font-bold text-slate-700 text-sm self-start sm:self-auto">
+                        Soal <span id="pilah-current">1</span> / <span id="pilah-total">6</span>
+                    </div>
+                </div>
+
+                <!-- Area Kartu Permainan -->
+                <div id="pilah-game-area" class="max-w-2xl mx-auto">
+                    <div id="pilah-card" class="bg-gradient-to-b from-sky-50 to-white border-4 border-sky-200 rounded-[2rem] p-6 sm:p-8 text-center shadow-inner mb-6">
+                        <div id="pilah-emoji" class="text-7xl sm:text-8xl mb-4 select-none">🛏️</div>
+                        <h3 id="pilah-title" class="text-xl sm:text-2xl font-display font-bold text-slate-800 mb-3 leading-snug">
+                            Memuat situasi...
+                        </h3>
+                        <button onclick="speakCurrentPilah()" class="inline-flex items-center gap-2 bg-white hover:bg-sky-100 text-sky-700 font-bold text-sm px-4 py-2 rounded-full border-2 border-sky-200 shadow-sm transition">
+                            <span>🔊</span> Dengarkan Kalimat
+                        </button>
+                    </div>
+
+                    <!-- Tombol Pilihan Besar (Ramah Layar Sentuh) -->
+                    <div id="pilah-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button onclick="answerPilah(true)" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg sm:text-xl py-5 px-6 rounded-3xl flex items-center justify-center gap-3">
+                            <span class="text-3xl">👍</span>
+                            <div class="text-left leading-tight">
+                                <div>Patuh Aturan</div>
+                                <div class="text-xs font-sans font-bold text-emerald-100">Sikap Baik & Terpuji</div>
+                            </div>
+                        </button>
+                        <button onclick="answerPilah(false)" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-lg sm:text-xl py-5 px-6 rounded-3xl flex items-center justify-center gap-3">
+                            <span class="text-3xl">👎</span>
+                            <div class="text-left leading-tight">
+                                <div>Tidak Patuh</div>
+                                <div class="text-xs font-sans font-bold text-rose-100">Jangan Ditiru Ya</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Feedback Jawaban -->
+                    <div id="pilah-feedback" class="hidden mt-5 rounded-3xl p-5 border-2 text-center animate-pop">
+                        <p id="pilah-feedback-title" class="font-display font-bold text-xl mb-1"></p>
+                        <p id="pilah-feedback-desc" class="font-bold text-sm sm:text-base mb-4"></p>
+                        <button onclick="nextPilah()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold px-7 py-3 rounded-2xl text-base">
+                            Lanjut Berikutnya ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Layar Selesai Permainan 1 -->
+                <div id="pilah-complete" class="hidden text-center py-6 animate-pop">
+                    <div class="text-7xl mb-3">🎉</div>
+                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-emerald-700 mb-2">Alhamdulillah, Hebat Sekali!</h3>
+                    <p id="pilah-summary" class="text-base sm:text-lg font-bold text-slate-600 mb-6"></p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="initPilahGame()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold px-6 py-3 rounded-2xl">
+                            🔄 Main Lagi
+                        </button>
+                        <button onclick="navigateTo('beres')" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold px-7 py-3 rounded-2xl">
+                            Lanjut Bereskan Rumah 🧹 ➡️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             HALAMAN 3: PERMAINAN 2 - BERESKAN RUMAH! (TAP & TARUH)
+             ===================================================== -->
+        <section id="sec-beres" class="page-section hidden animate-pop">
+            <div class="bg-white rounded-[2rem] border-4 border-emerald-300 shadow-xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1">Langkah 3 • Permainan Merapikan Rumah</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800">Ayo Bereskan Rumah! 🧹</h2>
+                    </div>
+                    <div class="bg-emerald-100 text-emerald-900 px-4 py-2 rounded-2xl font-display font-bold text-sm self-start sm:self-auto">
+                        Rapi: <span id="beres-count">0</span> / 6
+                    </div>
+                </div>
+
+                <!-- Petunjuk Cara Main -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 mb-5 flex items-center justify-between gap-3">
+                    <p class="text-sm sm:text-base font-bold text-amber-950">
+                        👆 <strong>Cara Main:</strong> Ketuk <strong>1 benda</strong> di atas, lalu ketuk <strong>tempat yang benar</strong> di bawah!
+                    </p>
+                    <button onclick="speakText('Ayo bantu merapikan rumah! Ketuk satu benda yang berantakan di atas, lalu ketuk tempat penyimpanannya yang benar di bawah!')" class="shrink-0 bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl">
+                        🔊 Dengar
+                    </button>
+                </div>
+
+                <!-- Area Permainan Bereskan Rumah -->
+                <div id="beres-game-area">
+                    <!-- Benda yang perlu dirapikan -->
+                    <div class="mb-6">
+                        <h3 class="font-display font-bold text-base text-slate-600 mb-2.5">1. Pilih Benda yang Berantakan:</h3>
+                        <div id="beres-items" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+                    </div>
+
+                    <!-- Tempat Penyimpanan -->
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-600 mb-2.5">2. Letakkan di Tempat yang Benar:</h3>
+                        <div id="beres-zones" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+                    </div>
+                </div>
+
+                <!-- Layar Selesai Bereskan Rumah -->
+                <div id="beres-complete" class="hidden text-center py-6 animate-pop">
+                    <div class="text-7xl mb-3">🏡✨</div>
+                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-emerald-700 mb-2">MasyaAllah! Rumah Jadi Bersih & Rapi!</h3>
+                    <p class="text-base sm:text-lg font-bold text-slate-600 mb-6">
+                        Kamu anak rajin dan patuh aturan! Semua benda sudah berada di tempatnya.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="initBeresGame()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold px-6 py-3 rounded-2xl">
+                            🔄 Rapikan Lagi
+                        </button>
+                        <button onclick="navigateTo('kuis')" class="btn-3d bg-amber-500 hover:bg-amber-600 text-white font-display font-bold px-7 py-3 rounded-2xl">
+                            Lanjut ke Kuis Bintang 🏆 ➡️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             HALAMAN 4: KUIS BINTANG PANCASILA (5 SOAL)
+             ===================================================== -->
+        <section id="sec-kuis" class="page-section hidden animate-pop">
+            <div class="bg-white rounded-[2rem] border-4 border-purple-200 shadow-xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <span class="inline-block bg-purple-100 text-purple-800 font-extrabold text-xs px-3.5 py-1 rounded-full mb-1">Langkah 4 • Evaluasi Belajar</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800">Kuis Bintang Pancasila 🏆</h2>
+                    </div>
+                    <div class="bg-purple-100 text-purple-900 px-4 py-2 rounded-2xl font-display font-bold text-sm self-start sm:self-auto">
+                        Soal <span id="quiz-num">1</span> / 5
+                    </div>
+                </div>
+
+                <!-- Area Soal Kuis -->
+                <div id="quiz-area" class="max-w-2xl mx-auto">
+                    <div class="bg-purple-50 border-3 border-purple-200 rounded-3xl p-5 sm:p-7 mb-5 text-center">
+                        <div id="quiz-emoji" class="text-6xl mb-3">📚</div>
+                        <h3 id="quiz-question" class="text-lg sm:text-2xl font-display font-bold text-slate-800 leading-snug mb-3">
+                            Memuat pertanyaan...
+                        </h3>
+                        <button onclick="speakCurrentQuiz()" class="inline-flex items-center gap-2 bg-white hover:bg-purple-100 text-purple-800 font-bold text-sm px-4 py-2 rounded-full border-2 border-purple-200 transition">
+                            <span>🔊</span> Bacakan Soal
+                        </button>
+                    </div>
+
+                    <!-- Pilihan Jawaban A, B, C -->
+                    <div id="quiz-options" class="flex flex-col gap-3"></div>
+
+                    <!-- Feedback Kuis -->
+                    <div id="quiz-feedback" class="hidden mt-5 rounded-3xl p-4 border-2 text-center animate-pop">
+                        <p id="quiz-feedback-text" class="font-bold text-base mb-3"></p>
+                        <button onclick="nextQuiz()" class="btn-3d bg-purple-600 hover:bg-purple-700 text-white font-display font-bold px-7 py-3 rounded-2xl">
+                            Soal Berikutnya ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hasil Kuis -->
+                <div id="quiz-complete" class="hidden text-center py-6 animate-pop">
+                    <div class="text-7xl mb-3">🏆🌟</div>
+                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-purple-800 mb-2">Kuis Selesai!</h3>
+                    <p id="quiz-score-text" class="text-lg sm:text-xl font-extrabold text-slate-700 mb-2"></p>
+                    <p id="quiz-encouragement" class="text-base font-bold text-emerald-700 mb-6"></p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="initQuiz()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold px-6 py-3 rounded-2xl">
+                            🔄 Ulangi Kuis
+                        </button>
+                        <button onclick="navigateTo('sertifikat')" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display font-bold px-7 py-3 rounded-2xl">
+                            Lihat Sertifikatku 🎖️ ➡️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             HALAMAN 5: SERTIFIKAT & JANJI ANAK HEBAT
+             ===================================================== -->
+        <section id="sec-sertifikat" class="page-section hidden animate-pop">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kartu Sertifikat -->
+                <div class="lg:col-span-7">
+                    <div id="certificate-card" class="bg-gradient-to-br from-amber-50 via-white to-emerald-50 rounded-[2rem] border-8 border-double border-amber-400 shadow-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+                        <!-- Hiasan Sudut -->
+                        <div class="text-3xl flex justify-between opacity-80 mb-1">
+                            <span>🌟</span><span>🌙</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-700">
+                            SD Muhammadiyah Suronatan Yogyakarta
+                        </p>
+                        <h2 class="text-2xl sm:text-4xl font-display font-bold text-amber-600 mt-1 mb-2">
+                            SERTIFIKAT ANAK HEBAT
+                        </h2>
+                        <p class="text-sm font-bold text-slate-600">Diberikan dengan bangga kepada:</p>
+
+                        <!-- Nama Siswa -->
+                        <div class="my-4 py-3 px-4 bg-white/90 rounded-2xl border-2 border-emerald-300 inline-block min-w-[220px] shadow-sm">
+                            <p id="cert-name" class="text-2xl sm:text-3xl font-display font-bold text-emerald-800">Anak Hebat Kelas 1</p>
+                        </div>
+
+                        <p class="text-sm sm:text-base font-bold text-slate-700 max-w-md mx-auto leading-relaxed mb-4">
+                            Telah belajar dengan semangat materi <strong>Pendidikan Pancasila: Aturan di Rumah</strong> dan menjadi teladan anak saleh/salehah yang tertib dan patuh.
+                        </p>
+
+                        <!-- Perolehan Bintang -->
+                        <div class="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-300 px-5 py-2.5 rounded-full mb-5">
+                            <span class="text-2xl">⭐</span>
+                            <span class="font-display font-bold text-amber-900 text-lg">Total Bintang: <span id="cert-stars">0</span></span>
+                        </div>
+
+                        <div class="flex justify-between items-end pt-4 border-t-2 border-dashed border-amber-200 text-xs font-bold text-slate-500">
+                            <div class="text-left">
+                                <p>Mata Pelajaran:</p>
+                                <p class="text-emerald-700">Pendidikan Pancasila Kelas 1</p>
+                            </div>
+                            <div class="text-right">
+                                <p>Yogyakarta</p>
+                                <p class="text-emerald-700">SD Muhammadiyah Suronatan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Cetak / Simpan -->
+                    <div class="flex flex-wrap justify-center gap-3 mt-4">
+                        <button onclick="window.print()" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            <span>🖨️</span> Cetak Sertifikat
+                        </button>
+                        <button onclick="navigateTo('home')" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
+                            <span>🏠</span> Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Checklist Refleksi: Janjiku di Rumah -->
+                <div class="lg:col-span-5 bg-white rounded-[2rem] border-4 border-emerald-200 shadow-xl p-5 sm:p-6">
+                    <h3 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-1 flex items-center gap-2">
+                        <span>🤝</span> Janjiku di Rumah
+                    </h3>
+                    <p class="text-sm font-bold text-slate-500 mb-4">
+                        Centang kebiasaan baik yang akan kamu lakukan di rumah hari ini ya!
+                    </p>
+                    <div id="pledge-list" class="space-y-2.5">
+                        <!-- Diisi secara dinamis lewat JS -->
+                    </div>
+                    <div id="pledge-done-msg" class="hidden mt-4 bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-bold text-sm p-3.5 rounded-2xl text-center animate-pop">
+                        🌟 Alhamdulillah! Semoga Allah SWT memudahkanmu menjadi anak yang rajin dan berbakti kepada orang tua!
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER SEKOLAH
+         ========================================================= -->
+    <footer class="text-center py-6 px-4 text-xs sm:text-sm font-bold text-slate-500">
+        <p>Media Pembelajaran Interaktif Pendidikan Pancasila Kelas 1 • <strong>SD Muhammadiyah Suronatan</strong></p>
+        <p class="text-xs text-slate-400 mt-1">Belajar Ceria, Berakhlak Mulia, Patuh Aturan di Rumah 🌿</p>
+    </footer>
+
+    <!-- =========================================================
+         LOGIKA JAVASCRIPT INTERAKTIF
+         ========================================================= -->
+    <script>
+        /* =========================================================
+           1. DATA PEMBELAJARAN (MATERI, GAME 1, GAME 2, KUIS, JANJI)
+           ========================================================= */
+
+        // Data Materi Aturan di Rumah berdasarkan waktu
+        const MATERI_DATA = {
+            pagi: [
+                {
+                    id: 'pagi-1',
+                    emoji: '🛏️',
+                    title: 'Merapikan Tempat Tidur',
+                    desc: 'Setelah bangun pagi dan berdoa, kita melipat selimut dan merapikan bantal sendiri.',
+                    color: 'bg-amber-50 border-amber-300'
+                },
+                {
+                    id: 'pagi-2',
+                    emoji: '🪥',
+                    title: 'Mandi & Gosok Gigi',
+                    desc: 'Mandi pagi dan menggosok gigi agar badan bersih, segar, dan sehat sebelum sekolah.',
+                    color: 'bg-sky-50 border-sky-300'
+                },
+                {
+                    id: 'pagi-3',
+                    emoji: '🙏',
+                    title: 'Berpamitan pada Orang Tua',
+                    desc: 'Mengucap salam dan mencium tangan Ayah serta Ibu sebelum berangkat ke SD Muhammadiyah Suronatan.',
+                    color: 'bg-emerald-50 border-emerald-300'
+                }
+            ],
+            siang: [
+                {
+                    id: 'siang-1',
+                    emoji: '👟',
+                    title: 'Menaruh Sepatu di Rak',
+                    desc: 'Sepulang sekolah, lepas sepatu dan letakkan dengan rapi di rak sepatu.',
+                    color: 'bg-orange-50 border-orange-300'
+                },
+                {
+                    id: 'siang-2',
+                    emoji: '🧸',
+                    title: 'Merapikan Mainan',
+                    desc: 'Setelah selesai bermain, kembalikan semua mainan ke kotaknya agar lantai tidak berantakan.',
+                    color: 'bg-pink-50 border-pink-300'
+                },
+                {
+                    id: 'siang-3',
+                    emoji: '🧹',
+                    title: 'Membantu Orang Tua',
+                    desc: 'Membantu pekerjaan ringan di rumah seperti menyapu, menyiram tanaman, atau mengelap meja.',
+                    color: 'bg-teal-50 border-teal-300'
+                }
+            ],
+            malam: [
+                {
+                    id: 'malam-1',
+                    emoji: '📖',
+                    title: 'Mengaji & Belajar',
+                    desc: 'Saat malam hari, kita mengaji, mengulang pelajaran, dan menyiapkan buku untuk esok hari.',
+                    color: 'bg-indigo-50 border-indigo-300'
+                },
+                {
+                    id: 'malam-2',
+                    emoji: '🍽️',
+                    title: 'Makan Malam Bersama',
+                    desc: 'Mencuci tangan dan berdoa sebelum makan, makan dengan tangan kanan, dan tidak berbicara saat mulut penuh.',
+                    color: 'bg-amber-50 border-amber-300'
+                },
+                {
+                    id: 'malam-3',
+                    emoji: '😴',
+                    title: 'Tidur Tepat Waktu',
+                    desc: 'Gosok gigi, berdoa sebelum tidur, dan tidur tidak terlalu malam agar besok tidak mengantuk.',
+                    color: 'bg-purple-50 border-purple-300'
+                }
+            ]
+        };
+
+        // Data Permainan 1: Pilah Sikap Patuh / Tidak Patuh
+        const PILAH_QUESTIONS = [
+            {
+                emoji: '🙏',
+                text: 'Aisyah mencium tangan dan mengucap salam kepada Ibu sebelum berangkat sekolah.',
+                isGood: true,
+                explain: 'Betul! Berpamitan kepada orang tua adalah aturan yang sangat baik dan menunjukkan rasa hormat.'
+            },
+            {
+                emoji: '👟',
+                text: 'Sepulang sekolah, Ahmad melempar sepatunya sembarangan di ruang tamu.',
+                isGood: false,
+                explain: 'Tepat! Sepatu seharusnya diletakkan rapi di rak sepatu agar rumah tetap bersih dan tidak membuat orang tersandung.'
+            },
+            {
+                emoji: '📺',
+                text: 'Budi menonton televisi sampai larut malam sehingga lupa tidur tepat waktu.',
+                isGood: false,
+                explain: 'Benar! Anak kelas 1 harus tidur tepat waktu agar badan sehat dan bangun pagi dengan segar.'
+            },
+            {
+                emoji: '🧸',
+                text: 'Selesai bermain balok, Sinta merapikan mainannya kembali ke dalam kotak.',
+                isGood: true,
+                explain: 'Hebat! Merapikan mainan sendiri setelah bermain adalah sikap bertanggung jawab dan patuh aturan.'
+            },
+            {
+                emoji: '🍽️',
+                text: 'Fajar mencuci tangan dan berdoa sebelum makan bersama keluarga.',
+                isGood: true,
+                explain: 'Bagus sekali! Mencuci tangan membuat kita sehat dan berdoa adalah tanda syukur kepada Allah SWT.'
+            },
+            {
+                emoji: '🗑️',
+                text: 'Raka membuang bungkus makanan ringan di bawah meja ruang keluarga.',
+                isGood: false,
+                explain: 'Betul sekali! Sampah harus dibuang ke tempat sampah agar rumah bersih dan bebas kuman.'
+            }
+        ];
+
+        // Data Permainan 2: Bereskan Rumah (Cocokkan Benda & Tempatnya)
+        const BERES_ITEMS = [
+            { id: 'sepatu', emoji: '👟', name: 'Sepatu', target: 'rak-sepatu', hint: 'Sepatu diletakkan di Rak Sepatu ya!' },
+            { id: 'buku', emoji: '📚', name: 'Buku Pelajaran', target: 'meja-belajar', hint: 'Buku pelajaran dirapikan di Meja Belajar!' },
+            { id: 'sampah', emoji: '🍌', name: 'Kulit Pisang', target: 'tempat-sampah', hint: 'Sampah dibuang ke Tempat Sampah!' },
+            { id: 'mainan', emoji: '🚗', name: 'Mobil Mainan', target: 'kotak-mainan', hint: 'Mainan disimpan di Kotak Mainan!' },
+            { id: 'baju', emoji: '👕', name: 'Baju Kotor', target: 'keranjang-baju', hint: 'Baju kotor masuk ke Keranjang Cucian!' },
+            { id: 'piring', emoji: '🍽️', name: 'Piring Kotor', target: 'dapur', hint: 'Piring kotor ditaruh di Dapur/Tempat Cuci Piring!' }
+        ];
+
+        const BERES_ZONES = [
+            { id: 'rak-sepatu', emoji: '🪜', name: 'Rak Sepatu', bg: 'bg-amber-50 border-amber-300' },
+            { id: 'meja-belajar', emoji: '🪑', name: 'Meja Belajar', bg: 'bg-sky-50 border-sky-300' },
+            { id: 'tempat-sampah', emoji: '🗑️', name: 'Tempat Sampah', bg: 'bg-emerald-50 border-emerald-300' },
+            { id: 'kotak-mainan', emoji: '📦', name: 'Kotak Mainan', bg: 'bg-pink-50 border-pink-300' },
+            { id: 'keranjang-baju', emoji: '🧺', name: 'Keranjang Baju', bg: 'bg-purple-50 border-purple-300' },
+            { id: 'dapur', emoji: '🚰', name: 'Tempat Cuci Piring', bg: 'bg-teal-50 border-teal-300' }
+        ];
+
+        // Data Kuis Bintang Pancasila (5 Soal Kelas 1)
+        const QUIZ_DATA = [
+            {
+                emoji: '🌅',
+                question: 'Setelah bangun tidur di pagi hari, sebaiknya kita segera ...',
+                options: [
+                    'Merapikan tempat tidur dan berdoa',
+                    'Langsung bermain game di ponsel',
+                    'Membiarkan selimut berantakan'
+                ],
+                correct: 0,
+                explain: 'Merapikan tempat tidur melatih kita menjadi anak yang mandiri dan disiplin.'
+            },
+            {
+                emoji: '🏫',
+                question: 'Sebelum berangkat ke SD Muhammadiyah Suronatan, kita harus ...',
+                options: [
+                    'Pergi diam-diam tanpa pamit',
+                    'Berpamitan dan mencium tangan orang tua',
+                    'Berteriak di depan pintu'
+                ],
+                correct: 1,
+                explain: 'Berpamitan dan mengucap salam membuat orang tua tenang dan mendoakan kita.'
+            },
+            {
+                emoji: '🍽️',
+                question: 'Aturan yang baik saat makan bersama keluarga di rumah adalah ...',
+                options: [
+                    'Makan sambil berlari-lari',
+                    'Berbicara keras saat mulut penuh makanan',
+                    'Mencuci tangan dan berdoa sebelum makan'
+                ],
+                correct: 2,
+                explain: 'Mencuci tangan dan berdoa sebelum makan adalah aturan sopan santun dan menjaga kesehatan.'
+            },
+            {
+                emoji: '🏡',
+                question: 'Jika semua anggota keluarga mematuhi aturan, maka rumah akan terasa ...',
+                options: [
+                    'Nyaman, rapi, dan rukun',
+                    'Kotor dan berantakan',
+                    'Ramai dengan pertengkaran'
+                ],
+                correct: 0,
+                explain: 'Aturan dibuat agar semua anggota keluarga hidup rukun, nyaman, dan bahagia.'
+            },
+            {
+                emoji: '🌙',
+                question: 'Pada malam hari, agar besok pagi tidak kesiangan ke sekolah, kita harus ...',
+                options: [
+                    'Menonton TV sampai tengah malam',
+                    'Tidur tepat waktu dan menyiapkan buku',
+                    'Bermain di luar rumah sampai larut'
+                ],
+                correct: 1,
+                explain: 'Tidur tepat waktu membuat tubuh sehat dan besok pagi bangun dengan semangat!'
+            }
+        ];
+
+        // Data Janji Anak Hebat
+        const PLEDGE_ITEMS = [
+            '🛏️ Aku mau merapikan tempat tidur sendiri setiap pagi.',
+            '🙏 Aku mau berpamitan dan mencium tangan orang tua.',
+            '👟 Aku mau menaruh sepatu di rak sepatu dengan rapi.',
+            '🧸 Aku mau merapikan mainan setelah selesai bermain.',
+            '📖 Aku mau rajin belajar, mengaji, dan tidur tepat waktu.'
+        ];
+
+        /* =========================================================
+           2. STATUS APLIKASI (STATE)
+           ========================================================= */
+        const state = {
+            studentName: 'Anak Hebat Kelas 1',
+            soundEnabled: true,
+            currentTab: 'home',
+            currentMateriTab: 'pagi',
+            openedMateri: new Set(),
+            stars: 0,
+            earnedAwards: new Set(), // Mencegah duplikasi bintang dari aktivitas yang sama
+            // Game 1: Pilah Sikap
+            pilahIndex: 0,
+            pilahScore: 0,
+            pilahAnswered: false,
+            // Game 2: Bereskan Rumah
+            selectedItemId: null,
+            placedItems: new Set(),
+            // Kuis
+            quizIndex: 0,
+            quizScore: 0,
+            quizAnswered: false,
+            // Janji
+            pledgesChecked: new Set()
+        };
+
+        /* =========================================================
+           3. AUDIO ENGINE (TONE.JS + WEB SPEECH API)
+           ========================================================= */
+        let synth = null;
+
+        /**
+         * Menginisialisasi synthesizer Tone.js secara aman saat interaksi pertama pengguna.
+         */
+        async function ensureAudioReady() {
+            if (!state.soundEnabled) return false;
+            try {
+                if (typeof Tone !== 'undefined') {
+                    if (Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!synth) {
+                        synth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.3 }
+                        }).toDestination();
+                        synth.volume.value = -8;
+                    }
+                    return true;
+                }
+            } catch (e) {
+                console.warn('Audio tidak dapat dimulai:', e);
+            }
+            return false;
+        }
+
+        /**
+         * Memainkan efek suara ceria: 'click', 'correct', 'wrong', 'win'
+         */
+        async function playSound(type) {
+            if (!state.soundEnabled) return;
+            const ready = await ensureAudioReady();
+            if (!ready || !synth) return;
+
+            try {
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.09);
+                    synth.triggerAttackRelease('G5', '8n', now + 0.18);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease('E4', '16n', now);
+                    synth.triggerAttackRelease('C4', '8n', now + 0.12);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease(['C5', 'E5'], '8n', now);
+                    synth.triggerAttackRelease(['E5', 'G5'], '8n', now + 0.14);
+                    synth.triggerAttackRelease(['G5', 'C6'], '4n', now + 0.28);
+                }
+            } catch (e) {
+                console.warn('Gagal memutar efek suara:', e);
+            }
+        }
+
+        /**
+         * Membacakan teks dengan suara Bahasa Indonesia (Web Speech API)
+         */
+        function speakText(text) {
+            if (!state.soundEnabled) {
+                showToast('🔇', 'Suara sedang dimatikan. Klik tombol Suara di atas untuk menyalakan!');
+                return;
+            }
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'id-ID';
+                    utter.rate = 0.92; // Sedikit pelan agar jelas bagi anak kelas 1
+                    utter.pitch = 1.1;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {
+                console.warn('Speech synthesis tidak didukung:', e);
+            }
+        }
+
+        function stopSpeech() {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            const btn = document.getElementById('btn-sound');
+
+            if (state.soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'Suara Aktif';
+                btn.classList.remove('bg-slate-400', 'hover:bg-slate-500');
+                btn.classList.add('bg-sky-500', 'hover:bg-sky-600');
+                playSound('click');
+                showToast('🔊', 'Suara sudah aktif kembali!');
+            } else {
+                stopSpeech();
+                icon.textContent = '🔇';
+                label.textContent = 'Suara Mati';
+                btn.classList.remove('bg-sky-500', 'hover:bg-sky-600');
+                btn.classList.add('bg-slate-400', 'hover:bg-slate-500');
+                showToast('🔇', 'Suara dimatikan.');
+            }
+        }
+
+        /* =========================================================
+           4. FUNGSI BANTU UI: TOAST, BINTANG, KONFETI, NAVIGASI
+           ========================================================= */
+        let toastTimer = null;
+
+        function showToast(emoji, message, isError = false) {
+            const box = document.getElementById('toast-box');
+            const inner = document.getElementById('toast-inner');
+            document.getElementById('toast-emoji').textContent = emoji;
+            document.getElementById('toast-text').textContent = message;
+
+            inner.className = isError
+                ? 'bg-rose-600 text-white px-5 py-3.5 rounded-3xl shadow-2xl border-2 border-white flex items-center gap-3 animate-pop'
+                : 'bg-emerald-700 text-white px-5 py-3.5 rounded-3xl shadow-2xl border-2 border-white flex items-center gap-3 animate-pop';
+
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3200);
+        }
+
+        function awardStar(awardKey, amount = 1) {
+            if (!state.earnedAwards.has(awardKey)) {
+                state.earnedAwards.add(awardKey);
+                state.stars += amount;
+                document.getElementById('star-counter').textContent = state.stars;
+                document.getElementById('cert-stars').textContent = state.stars;
+            }
+        }
+
+        function triggerConfetti() {
+            const colors = ['#10b981', '#f59e0b', '#38bdf8', '#fb7185', '#a855f7'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece rounded-sm';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.width = (8 + Math.random() * 8) + 'px';
+                piece.style.height = (8 + Math.random() * 12) + 'px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = (Math.random() * 0.6) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3200);
+            }
+        }
+
+        function navigateTo(tabId) {
+            stopSpeech();
+            playSound('click');
+            state.currentTab = tabId;
+
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const activeSec = document.getElementById(`sec-${tabId}`);
+            if (activeSec) {
+                activeSec.classList.remove('hidden');
+            }
+
+            // Perbarui gaya tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow';
+                } else {
+                    btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-emerald-100';
+                }
+            });
+
+            // Perbarui konten khusus halaman tertentu
+            if (tabId === 'sertifikat') {
+                document.getElementById('cert-name').textContent = state.studentName;
+                document.getElementById('cert-stars').textContent = state.stars;
+                playSound('win');
+                triggerConfetti();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           5. BERANDA: SIMPAN NAMA SISWA
+           ========================================================= */
+        function saveStudentName() {
+            const input = document.getElementById('input-student-name');
+            const val = input.value.trim();
+            if (!val) {
+                playSound('wrong');
+                showToast('✏️', 'Tulis namamu dulu ya di kotak nama!', true);
+                return;
+            }
+            state.studentName = val;
+            document.getElementById('cert-name').textContent = val;
+            const savedMsg = document.getElementById('greeting-saved');
+            savedMsg.textContent = `Halo ${val}! Selamat belajar, semoga dapat banyak bintang ya! ⭐`;
+            savedMsg.classList.remove('hidden');
+            playSound('correct');
+            showToast('🌟', `Halo ${val}! Namamu sudah tersimpan.`);
+            speakText(`Halo ${val}! Selamat belajar aturan di rumah ya!`);
+        }
+
+        function startLearning() {
+            const input = document.getElementById('input-student-name');
+            if (input.value.trim()) {
+                state.studentName = input.value.trim();
+                document.getElementById('cert-name').textContent = state.studentName;
+            }
+            navigateTo('materi');
+        }
+
+        /* =========================================================
+           6. HALAMAN 1: BELAJAR MATERI INTERAKTIF
+           ========================================================= */
+        function setMateriTab(period) {
+            playSound('click');
+            stopSpeech();
+            state.currentMateriTab = period;
+
+            // Gaya tombol tab waktu
+            const styles = {
+                pagi: 'bg-amber-400 text-amber-950',
+                siang: 'bg-sky-500 text-white',
+                malam: 'bg-indigo-600 text-white'
+            };
+
+            ['pagi', 'siang', 'malam'].forEach(p => {
+                const btn = document.getElementById(`tab-${p}`);
+                if (p === period) {
+                    btn.className = `materi-tab btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2 ${styles[p]}`;
+                } else {
+                    btn.className = 'materi-tab btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2';
+                }
+            });
+
+            renderMateriCards();
+        }
+
+        function renderMateriCards() {
+            const grid = document.getElementById('materi-grid');
+            const items = MATERI_DATA[state.currentMateriTab];
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                const isOpened = state.openedMateri.has(item.id);
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `text-left rounded-3xl p-5 border-3 transition-all transform hover:-translate-y-1 shadow-md flex flex-col justify-between ${item.color} ${isOpened ? 'ring-4 ring-emerald-400' : ''}`;
+                card.onclick = () => openMateriCard(item);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between mb-3">
+                            <span class="text-5xl">${item.emoji}</span>
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${isOpened ? 'bg-emerald-500 text-white' : 'bg-white/80 text-slate-500'}">
+                                ${isOpened ? '⭐ Sudah Dibaca' : '👆 Ketuk'}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800 mb-1.5">${item.title}</h3>
+                        <p class="text-sm font-bold text-slate-600 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-black/5 flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
+                        <span>🔊</span> Ketuk untuk mendengar
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('materi-progress-text').textContent = `Kartu dibuka: ${state.openedMateri.size} / 9`;
+        }
+
+        function openMateriCard(item) {
+            const newlyOpened = !state.openedMateri.has(item.id);
+            state.openedMateri.add(item.id);
+
+            if (newlyOpened) {
+                playSound('correct');
+                awardStar(`materi-${item.id}`, 1);
+                showToast('⭐', `Hebat! Kamu dapat 1 bintang dari belajar "${item.title}"!`);
+            } else {
+                playSound('click');
+            }
+
+            speakText(`${item.title}. ${item.desc}`);
+            renderMateriCards();
+        }
+
+        /* =========================================================
+           7. HALAMAN 2: PERMAINAN PILAH SIKAP
+           ========================================================= */
+        function initPilahGame() {
+            state.pilahIndex = 0;
+            state.pilahScore = 0;
+            state.pilahAnswered = false;
+
+            document.getElementById('pilah-game-area').classList.remove('hidden');
+            document.getElementById('pilah-complete').classList.add('hidden');
+            document.getElementById('pilah-total').textContent = PILAH_QUESTIONS.length;
+            renderPilahQuestion();
+        }
+
+        function renderPilahQuestion() {
+            const q = PILAH_QUESTIONS[state.pilahIndex];
+            state.pilahAnswered = false;
+
+            document.getElementById('pilah-current').textContent = state.pilahIndex + 1;
+            document.getElementById('pilah-emoji').textContent = q.emoji;
+            document.getElementById('pilah-title').textContent = q.text;
+            document.getElementById('pilah-buttons').classList.remove('hidden');
+            document.getElementById('pilah-feedback').classList.add('hidden');
+        }
+
+        function speakCurrentPilah() {
+            const q = PILAH_QUESTIONS[state.pilahIndex];
+            if (q) speakText(q.text + ' Apakah ini sikap patuh aturan, atau tidak patuh?');
+        }
+
+        function answerPilah(userSaysGood) {
+            if (state.pilahAnswered) return;
+            state.pilahAnswered = true;
+
+            const q = PILAH_QUESTIONS[state.pilahIndex];
+            const isCorrect = (userSaysGood === q.isGood);
+
+            const feedbackBox = document.getElementById('pilah-feedback');
+            const feedbackTitle = document.getElementById('pilah-feedback-title');
+            const feedbackDesc = document.getElementById('pilah-feedback-desc');
+
+            document.getElementById('pilah-buttons').classList.add('hidden');
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.pilahScore++;
+                playSound('correct');
+                awardStar(`pilah-${state.pilahIndex}`, 1);
+                feedbackBox.className = 'mt-5 rounded-3xl p-5 border-2 text-center animate-pop bg-emerald-50 border-emerald-300 text-emerald-900';
+                feedbackTitle.textContent = '🎉 Benar Sekali! (+1 ⭐)';
+                feedbackDesc.textContent = q.explain;
+                speakText('Benar sekali! ' + q.explain);
+            } else {
+                playSound('wrong');
+                const card = document.getElementById('pilah-card');
+                card.classList.remove('animate-wiggle');
+                void card.offsetWidth;
+                card.classList.add('animate-wiggle');
+
+                feedbackBox.className = 'mt-5 rounded-3xl p-5 border-2 text-center animate-pop bg-amber-50 border-amber-300 text-amber-950';
+                feedbackTitle.textContent = '💡 Hampir Benar, Yuk Belajar Lagi!';
+                feedbackDesc.textContent = q.explain;
+                speakText('Belum tepat ya. ' + q.explain);
+            }
+        }
+
+        function nextPilah() {
+            stopSpeech();
+            playSound('click');
+            state.pilahIndex++;
+            if (state.pilahIndex >= PILAH_QUESTIONS.length) {
+                document.getElementById('pilah-game-area').classList.add('hidden');
+                document.getElementById('pilah-complete').classList.remove('hidden');
+                document.getElementById('pilah-summary').textContent =
+                    `Kamu berhasil menjawab benar ${state.pilahScore} dari ${PILAH_QUESTIONS.length} sikap!`;
+                playSound('win');
+                triggerConfetti();
+            } else {
+                renderPilahQuestion();
+            }
+        }
+
+        /* =========================================================
+           8. HALAMAN 3: PERMAINAN BERESKAN RUMAH!
+           ========================================================= */
+        function initBeresGame() {
+            state.selectedItemId = null;
+            state.placedItems.clear();
+
+            document.getElementById('beres-game-area').classList.remove('hidden');
+            document.getElementById('beres-complete').classList.add('hidden');
+            renderBeresGame();
+        }
+
+        function renderBeresGame() {
+            document.getElementById('beres-count').textContent = state.placedItems.size;
+
+            // Render benda yang belum dirapikan
+            const itemsContainer = document.getElementById('beres-items');
+            itemsContainer.innerHTML = '';
+
+            BERES_ITEMS.forEach(item => {
+                const isPlaced = state.placedItems.has(item.id);
+                const isSelected = state.selectedItemId === item.id;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isPlaced;
+
+                if (isPlaced) {
+                    btn.className = 'rounded-2xl p-3 border-2 border-dashed border-emerald-300 bg-emerald-50/50 text-emerald-600 flex flex-col items-center justify-center opacity-60 cursor-default';
+                    btn.innerHTML = `<span class="text-3xl mb-1">✅</span><span class="text-xs font-extrabold">Sudah Rapi</span>`;
+                } else {
+                    btn.className = `btn-3d rounded-2xl p-3 border-3 flex flex-col items-center justify-center transition-all ${
+                        isSelected
+                            ? 'bg-amber-300 border-amber-600 scale-105 ring-4 ring-amber-200'
+                            : 'bg-white border-sky-200 hover:bg-sky-50'
+                    }`;
+                    btn.onclick = () => selectBeresItem(item);
+                    btn.innerHTML = `
+                        <span class="text-4xl mb-1">${item.emoji}</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-slate-800 leading-tight">${item.name}</span>
+                    `;
+                }
+                itemsContainer.appendChild(btn);
+            });
+
+            // Render zona tempat penyimpanan
+            const zonesContainer = document.getElementById('beres-zones');
+            zonesContainer.innerHTML = '';
+
+            BERES_ZONES.forEach(zone => {
+                const matchedItem = BERES_ITEMS.find(i => i.target === zone.id && state.placedItems.has(i.id));
+                const zoneBtn = document.createElement('button');
+                zoneBtn.type = 'button';
+                zoneBtn.onclick = () => placeInZone(zone);
+
+                zoneBtn.className = `rounded-3xl p-4 border-3 flex flex-col items-center justify-center text-center transition-all min-h-[115px] ${
+                    matchedItem
+                        ? 'bg-emerald-100 border-emerald-400'
+                        : `${zone.bg} hover:scale-[1.02] cursor-pointer`
+                }`;
+
+                zoneBtn.innerHTML = matchedItem
+                    ? `
+                        <div class="flex items-center gap-2 text-3xl mb-1">
+                            <span>${zone.emoji}</span><span>➕</span><span>${matchedItem.emoji}</span>
+                        </div>
+                        <span class="font-display font-bold text-sm sm:text-base text-emerald-900">${zone.name}</span>
+                        <span class="text-xs font-extrabold text-emerald-700 mt-0.5">✨ Rapi!</span>
+                    `
+                    : `
+                        <span class="text-4xl mb-1.5">${zone.emoji}</span>
+                        <span class="font-display font-bold text-sm sm:text-base text-slate-800">${zone.name}</span>
+                        <span class="text-[11px] font-bold text-slate-500 mt-0.5">${state.selectedItemId ? '👇 Ketuk untuk menaruh di sini' : 'Tempat penyimpanan'}</span>
+                    `;
+                zonesContainer.appendChild(zoneBtn);
+            });
+        }
+
+        function selectBeresItem(item) {
+            playSound('click');
+            state.selectedItemId = item.id;
+            speakText(`${item.name}. Di mana kita harus meletakkan ${item.name}?`);
+            renderBeresGame();
+        }
+
+        function placeInZone(zone) {
+            if (!state.selectedItemId) {
+                playSound('wrong');
+                showToast('👆', 'Ketuk dulu salah satu benda di bagian atas ya!', true);
+                return;
+            }
+
+            const item = BERES_ITEMS.find(i => i.id === state.selectedItemId);
+            if (!item) return;
+
+            if (item.target === zone.id) {
+                // Cocok!
+                state.placedItems.add(item.id);
+                state.selectedItemId = null;
+                playSound('correct');
+                awardStar(`beres-${item.id}`, 1);
+                showToast('✨', `Pintar! ${item.name} sudah rapi di ${zone.name}! (+1 ⭐)`);
+                speakText(`Pintar! ${item.name} sudah rapi di ${zone.name}!`);
+                renderBeresGame();
+
+                // Cek apakah semua benda sudah rapi
+                if (state.placedItems.size === BERES_ITEMS.length) {
+                    setTimeout(() => {
+                        document.getElementById('beres-game-area').classList.add('hidden');
+                        document.getElementById('beres-complete').classList.remove('hidden');
+                        playSound('win');
+                        triggerConfetti();
+                        speakText('MasyaAllah! Semua benda sudah rapi! Rumah kita jadi bersih dan nyaman!');
+                    }, 700);
+                }
+            } else {
+                // Belum cocok
+                playSound('wrong');
+                showToast('🤔', `Belum tepat ya! ${item.hint}`, true);
+                speakText(`Coba lagi ya! ${item.hint}`);
+            }
+        }
+
+        /* =========================================================
+           9. HALAMAN 4: KUIS BINTANG PANCASILA
+           ========================================================= */
+        function initQuiz() {
+            state.quizIndex = 0;
+            state.quizScore = 0;
+            state.quizAnswered = false;
+
+            document.getElementById('quiz-area').classList.remove('hidden');
+            document.getElementById('quiz-complete').classList.add('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = QUIZ_DATA[state.quizIndex];
+            state.quizAnswered = false;
+
+            document.getElementById('quiz-num').textContent = state.quizIndex + 1;
+            document.getElementById('quiz-emoji').textContent = q.emoji;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            const optContainer = document.getElementById('quiz-options');
+            optContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C'];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `quiz-opt-${idx}`;
+                btn.className = 'btn-3d w-full text-left bg-white hover:bg-purple-50 border-3 border-purple-200 rounded-2xl p-4 flex items-center gap-3.5 transition-all';
+                btn.onclick = () => answerQuiz(idx);
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 font-display font-bold text-lg flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span class="font-bold text-slate-800 text-base sm:text-lg leading-snug">${optText}</span>
+                `;
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function speakCurrentQuiz() {
+            const q = QUIZ_DATA[state.quizIndex];
+            if (!q) return;
+            const fullText = `${q.question} Pilihan A: ${q.options[0]}. Pilihan B: ${q.options[1]}. Pilihan C: ${q.options[2]}.`;
+            speakText(fullText);
+        }
+
+        function answerQuiz(selectedIdx) {
+            if (state.quizAnswered) return;
+            state.quizAnswered = true;
+
+            const q = QUIZ_DATA[state.quizIndex];
+            const isCorrect = selectedIdx === q.correct;
+
+            // Warnai tombol benar & salah
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = 'w-full text-left bg-emerald-100 border-3 border-emerald-500 rounded-2xl p-4 flex items-center gap-3.5';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left bg-rose-100 border-3 border-rose-400 rounded-2xl p-4 flex items-center gap-3.5 animate-wiggle';
+                } else {
+                    btn.className = 'w-full text-left bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex items-center gap-3.5 opacity-60';
+                }
+            });
+
+            const fbBox = document.getElementById('quiz-feedback');
+            const fbText = document.getElementById('quiz-feedback-text');
+            fbBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.quizScore++;
+                playSound('correct');
+                awardStar(`quiz-${state.quizIndex}`, 2);
+                fbBox.className = 'mt-5 rounded-3xl p-4 border-2 text-center animate-pop bg-emerald-50 border-emerald-300 text-emerald-900';
+                fbText.textContent = `🌟 Benar! (+2 ⭐) ${q.explain}`;
+                speakText('Benar sekali! ' + q.explain);
+            } else {
+                playSound('wrong');
+                fbBox.className = 'mt-5 rounded-3xl p-4 border-2 text-center animate-pop bg-amber-50 border-amber-300 text-amber-950';
+                fbText.textContent = `💡 Jawaban yang benar adalah: "${q.options[q.correct]}". ${q.explain}`;
+                speakText(`Belum tepat. Jawaban yang benar adalah ${q.options[q.correct]}. ${q.explain}`);
+            }
+        }
+
+        function nextQuiz() {
+            stopSpeech();
+            playSound('click');
+            state.quizIndex++;
+
+            if (state.quizIndex >= QUIZ_DATA.length) {
+                document.getElementById('quiz-area').classList.add('hidden');
+                document.getElementById('quiz-complete').classList.remove('hidden');
+                const nilai = state.quizScore * 20;
+                document.getElementById('quiz-score-text').textContent =
+                    `Skormu: ${nilai} (Benar ${state.quizScore} dari ${QUIZ_DATA.length} soal)`;
+
+                const msg = nilai >= 80
+                    ? 'MasyaAllah! Kamu sudah sangat paham aturan di rumah!'
+                    : 'Hebat sudah mencoba! Yuk baca lagi materinya agar makin pintar!';
+                document.getElementById('quiz-encouragement').textContent = msg;
+
+                playSound('win');
+                triggerConfetti();
+                speakText(`Kuis selesai! Nilaimu ${nilai}. ${msg}`);
+            } else {
+                renderQuizQuestion();
+            }
+        }
+
+        /* =========================================================
+           10. HALAMAN 5: CHECKLIST JANJI ANAK HEBAT
+           ========================================================= */
+        function renderPledgeList() {
+            const container = document.getElementById('pledge-list');
+            container.innerHTML = '';
+
+            PLEDGE_ITEMS.forEach((text, idx) => {
+                const checked = state.pledgesChecked.has(idx);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => togglePledge(idx);
+                btn.className = `w-full text-left p-3.5 rounded-2xl border-2 flex items-center gap-3 transition-all ${
+                    checked
+                        ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
+                        : 'bg-slate-50 border-slate-200 hover:bg-amber-50 text-slate-700'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 font-bold text-sm ${
+                        checked ? 'bg-emerald-500 text-white' : 'bg-white border-2 border-slate-300 text-transparent'
+                    }">✓</span>
+                    <span class="text-sm font-bold leading-snug">${text}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            const doneMsg = document.getElementById('pledge-done-msg');
+            if (state.pledgesChecked.size === PLEDGE_ITEMS.length) {
+                doneMsg.classList.remove('hidden');
+            } else {
+                doneMsg.classList.add('hidden');
+            }
+        }
+
+        function togglePledge(idx) {
+            if (state.pledgesChecked.has(idx)) {
+                state.pledgesChecked.delete(idx);
+                playSound('click');
+            } else {
+                state.pledgesChecked.add(idx);
+                playSound('correct');
+                awardStar(`pledge-${idx}`, 1);
+                if (state.pledgesChecked.size === PLEDGE_ITEMS.length) {
+                    playSound('win');
+                    triggerConfetti();
+                    showToast('🌟', 'Alhamdulillah! Kamu sudah berjanji menjadi anak patuh aturan!');
+                }
+            }
+            renderPledgeList();
+        }
+
+        /* =========================================================
+           11. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+           ========================================================= */
+        window.onload = function () {
+            renderMateriCards();
+            initPilahGame();
+            initBeresGame();
+            initQuiz();
+            renderPledgeList();
+        };
+    </script>
+</body>
+</html>
